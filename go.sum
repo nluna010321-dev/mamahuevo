@@ -1,0 +1,28 @@
+package controller
+
+import (
+	"net/http"
+
+	"github.com/SIGsuite/TEMPLATE-BACKEND/service"
+	"github.com/gin-gonic/gin"
+)
+
+type RoleController struct {
+	roleService *service.RoleService
+}
+
+func NewRoleController(roleService *service.RoleService) *RoleController {
+	return &RoleController{roleService: roleService}
+}
+
+// ========= Controladores =========
+
+func (c *RoleController) GetAllRoles(ctx *gin.Context) {
+	results, err := c.roleService.GetAll()
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Ocurrió un error."})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, results)
+}

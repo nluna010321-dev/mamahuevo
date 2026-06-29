@@ -1,0 +1,16 @@
+package connectsrv
+
+import (
+	"net/http"
+
+	"github.com/SIGsuite/PROTO/example/exampleconnect"
+	"github.com/SIGsuite/TEMPLATE-BACKEND/repository"
+	"github.com/SIGsuite/TEMPLATE-BACKEND/service"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+func RegisterHandlers(mux *http.ServeMux, db *pgxpool.Pool) {
+	exampleSvc := service.NewExampleService(repository.NewExampleRepository(db))
+
+	mux.Handle(exampleconnect.NewExampleServiceHandler(NewExampleConnectServer(exampleSvc)))
+}
